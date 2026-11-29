@@ -38,7 +38,7 @@ jobs:
             --metrics off --sarif --output reportes/semgrep.sarif
 
       - name: Subir SARIF de Semgrep a GitHub Security
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         if: always()
         with:
           sarif_file: reportes/semgrep.sarif
@@ -75,7 +75,7 @@ jobs:
           echo "Gitleaks pendiente" > reportes/gitleaks.txt
 
       - name: Subir SARIF de Gitleaks a GitHub Security
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@v4
         if: always()
         with:
           sarif_file: reportes/gitleaks.sarif

@@ -17,6 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      security-events: write
     steps:
       - uses: actions/checkout@v7
 
@@ -36,6 +37,13 @@ jobs:
           semgrep scan app --config p/default --config seguridad/fase-3/semgrep \
             --metrics off --sarif --output reportes/semgrep.sarif
 
+      - name: Subir SARIF de Semgrep a GitHub Security
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: reportes/semgrep.sarif
+          category: semgrep
+      
       - uses: actions/upload-artifact@v7
         if: always()
         with:
@@ -47,6 +55,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      security-events: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -64,6 +73,13 @@ jobs:
             --redact \
             --exit-code 0
           echo "Gitleaks pendiente" > reportes/gitleaks.txt
+
+      - name: Subir SARIF de Gitleaks a GitHub Security
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: reportes/gitleaks.sarif
+          category: gitleaks
 
       - uses: actions/upload-artifact@v7
         if: always()

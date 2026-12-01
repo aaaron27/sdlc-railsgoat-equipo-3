@@ -42,5 +42,6 @@ vulnerabilities:
 secrets:
   - id: private-key
     paths:
-      - usr/local/bundle/gems/capybara-3.40.0/spec/fixtures/key.pem
+      - "/usr/local/bundle/gems/capybara-3.40.0/spec/fixtures/key.pem"
+      - "**/capybara-3.40.0/spec/fixtures/key.pem"
     statement: "Falso positivo: llave de prueba incluida en spec/fixtures de la gema capybara (solo dev/test). Hallazgo #52"

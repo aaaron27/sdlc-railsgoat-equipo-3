@@ -46,7 +46,7 @@ Lección: ninguna técnica detectó todo por sí sola. Las fallas de autorizaci�
 
 ## 4. Demo del gate (2 minutos)
 
-* **Release firmado:** mostramos la etiqueta `v1.0.0` publicada en GitHub Releases y la ejecución en verde del workflow `fase5-release.yml`, que corre Trivy como gate, genera el SBOM y firma la imagen del contenedor por digest.
+* **Release firmado:** mostramos la etiqueta `v1.0.2` publicada en GitHub Releases y la ejecución en verde del workflow `fase5-release.yml`, que corre Trivy como gate, genera el SBOM y firma la imagen del contenedor por digest.
 * **Verificación de la attestation:** validamos en vivo la procedencia y firma de la imagen publicada usando el digest del release para comprobar que el artefacto no fue alterado tras salir del pipeline.
 * **PR bloqueado por el gate:** mostramos un Pull Request bloqueado por `fase3-seguridad-pr.yml` tras quitar `warn-only: true` y exigir revisiones mediante el Branch Ruleset en `main`, impidiendo el merge ante hallazgos de alta severidad de Dependency Review, Semgrep o Gitleaks.
 

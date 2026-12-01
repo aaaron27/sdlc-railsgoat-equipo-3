@@ -3,6 +3,44 @@
 # Cada excepción necesita statement: por qué se acepta y qué issue de hallazgo la respalda.
 # El checkpoint f5.lineabase cuenta las excepciones sin statement.
 vulnerabilities:
-#  - id: CVE-2024-00000
-#    statement: "Solo se usa en pruebas y no se ejecuta en producción. Hallazgo #23."
-#    expired_at: 2026-12-31
+  - id: CVE-2026-33306
+    statement: "Falso positivo: vulnerabilidad exclusiva de bcrypt-ruby en JRuby; la app ejecuta CRuby 3.4.1 en Linux. Hallazgo #46"
+    expired_at: 2026-12-31
+
+  - id: CVE-2026-41316
+    statement: "Falso positivo en runtime: Bundler carga erb 6.0.7 (0 CVEs); erb 4.0.4 es gema base residual de Ruby 3.4.1. Hallazgo #47"
+    expired_at: 2026-12-31
+
+  - id: CVE-2026-42257
+    statement: "Falso positivo en runtime y funcionalidad no usada: Bundler carga net-imap 0.6.8 (0 CVEs) y la app no usa cliente IMAP. Hallazgo #48"
+    expired_at: 2026-12-31
+  - id: CVE-2026-42245
+    statement: "Falso positivo en runtime y funcionalidad no usada: Bundler carga net-imap 0.6.8 (0 CVEs) y la app no usa cliente IMAP. Hallazgo #48"
+    expired_at: 2026-12-31
+  - id: CVE-2026-42246
+    statement: "Falso positivo en runtime y funcionalidad no usada: Bundler carga net-imap 0.6.8 (0 CVEs) y la app no usa cliente IMAP. Hallazgo #48"
+    expired_at: 2026-12-31
+  - id: CVE-2026-42258
+    statement: "Falso positivo en runtime y funcionalidad no usada: Bundler carga net-imap 0.6.8 (0 CVEs) y la app no usa cliente IMAP. Hallazgo #48"
+    expired_at: 2026-12-31
+
+  - id: CVE-2025-61594
+    statement: "Falso positivo en runtime: Bundler carga uri 1.1.2 (0 CVEs); uri 1.0.2 es gema base residual de Ruby 3.4.1. Hallazgo #49"
+    expired_at: 2026-12-31
+
+  - id: CVE-2025-24294
+    statement: "Riesgo aceptado temporalmente: gema estándar resolv 0.6.0 de Ruby 3.4.1 sin exposición directa de entrada DNS externa en RailsGoat. Hallazgo #50"
+    expired_at: 2026-12-31
+  - id: CVE-2026-80212
+    statement: "Riesgo aceptado temporalmente: gema estándar resolv 0.6.0 de Ruby 3.4.1 sin exposición directa de entrada DNS externa en RailsGoat. Hallazgo #50"
+    expired_at: 2026-12-31
+
+  - id: CVE-2026-27820
+    statement: "Riesgo aceptado temporalmente: gema estándar zlib 3.2.1 de Ruby 3.4.1; la app no procesa archivos gzip no confiables con Zlib::GzipReader. Hallazgo #51"
+    expired_at: 2026-12-31
+
+secrets:
+  - id: private-key
+    paths:
+      - usr/local/bundle/gems/capybara-3.40.0/spec/fixtures/key.pem
+    statement: "Falso positivo: llave de prueba incluida en spec/fixtures de la gema capybara (solo dev/test). Hallazgo #52"

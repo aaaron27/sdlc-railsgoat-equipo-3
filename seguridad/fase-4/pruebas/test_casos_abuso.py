@@ -56,6 +56,7 @@ def test_idor_work_info_otro_usuario(app_url, sesion):
     assert resp.status_code in (302, 401, 403, 404)
     assert "333-33-3333" not in resp.text
 
+@pytest.mark.corregida
 @pytest.mark.caso_abuso(6)
 def test_rate_limiting_login(app_url, sesion):
     """Dado un visitante anónimo en /sessions, Cuando envía múltiples intentos seguidos

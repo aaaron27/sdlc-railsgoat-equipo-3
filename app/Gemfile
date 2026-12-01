@@ -20,6 +20,7 @@ gem "sassc-rails"
 gem "simplecov", require: false, group: :test
 gem "sqlite3", "~> 2.0"
 gem "turbolinks"
+gem "json", ">= 2.19.2", "< 3.0"
 
 # Asset pipeline
 gem "sprockets-rails"

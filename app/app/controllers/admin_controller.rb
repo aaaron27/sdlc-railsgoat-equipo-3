@@ -25,9 +25,6 @@ class AdminController < ApplicationController
   end
 
   def get_user
-    @user = User.find_by_id(params[:admin_id].to_s)
-    arr = ["true", "false"]
-    @admin_select = @user.admin ? arr : arr.reverse
     target_id = params[:admin_id].to_i
     @user = User.find_by(id: target_id)
     if @user
@@ -45,7 +42,10 @@ class AdminController < ApplicationController
     if user
       filtered_params = admin_user_params.to_h.reject { |k, v| (k == "password" || k == "password_confirmation") && v.blank? }
 
-      user.update(filtered_params)
+      user.assign_attributes(filtered_params)
+      if is_admin? && params.dig(:user, :admin).present?
+        user.admin = ActiveModel::Type::Boolean.new.cast(params.dig(:user, :admin))
+      end
       user.save!
       flash[:success] = "User updated successfully"
       redirect_to admin_get_all_users_path(current_user.id)
@@ -56,7 +56,6 @@ class AdminController < ApplicationController
   end
 
   def delete_user
-    user = User.find_by(id: params[:admin_id])
     target_id = params[:admin_id].to_i
     user = User.find_by(id: target_id)
     if user && !(current_user.id == user.id)
@@ -72,12 +71,12 @@ class AdminController < ApplicationController
 
   private
 
+  def admin_user_params
+    params.require(:user).permit(:email, :first_name, :last_name, :password, :password_confirmation)
+  end
+
   def custom_fields
     params.require(:field).keys
   end
   helper_method :custom_fields
-
-  def admin_user_params
-    params.require(:user).permit(:email, :first_name, :last_name, :admin, :password, :password_confirmation)
-  end
 end

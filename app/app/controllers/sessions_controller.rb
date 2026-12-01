@@ -1,7 +1,16 @@
 # frozen_string_literal: true
 class SessionsController < ApplicationController
+  LOGIN_RATE_LIMIT_STORE = ActiveSupport::Cache::MemoryStore.new
+
   skip_before_action :has_info
   skip_before_action :authenticated, only: [:new, :create]
+
+  rate_limit to: 10,
+             within: 1.minute,
+             by: -> { "#{request.remote_ip}:#{params[:email].to_s.strip.downcase}" },
+             only: :create,
+             store: LOGIN_RATE_LIMIT_STORE,
+             with: -> { render plain: "Too Many Requests", status: :too_many_requests }
 
   def new
     @url = params[:url]

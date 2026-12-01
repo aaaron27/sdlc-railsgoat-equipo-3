@@ -79,6 +79,7 @@ def test_rate_limiting_login(app_url, sesion):
 
     assert 429 in codigos
 
+@pytest.mark.corregida
 @pytest.mark.caso_abuso(8)
 def test_escalada_admin_get_all_users(app_url, sesion):
     """Dado un usuario registrado sin privilegios de administrador (john, id=3),

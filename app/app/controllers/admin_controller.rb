@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 class AdminController < ApplicationController
-  before_action :administrative, if: :admin_param, except: [:get_user]
+  before_action :administrative
   skip_before_action :has_info
 
   def dashboard
@@ -28,19 +28,22 @@ class AdminController < ApplicationController
     @user = User.find_by_id(params[:admin_id].to_s)
     arr = ["true", "false"]
     @admin_select = @user.admin ? arr : arr.reverse
+    target_id = params[:admin_id].to_i
+    @user = User.find_by(id: target_id)
+    if @user
+      arr = ["true", "false"]
+      @admin_select = @user.admin ? arr : arr.reverse
+    else
+      flash[:error] = "User not found"
+      redirect_to admin_get_all_users_path(current_user.id)
+    end
   end
 
   def update_user
-    user = User.find_by_id(params[:admin_id])
+    target_id = params[:admin_id].to_i
+    user = User.find_by(id: target_id)
     if user
-      # VULNERABILITY: Using params[:user] directly without strong parameters
-      # This allows mass assignment of any user attribute including 'admin'
-      # See wiki: Extras:-Mass-Assignment-Admin-Role.md
-      user_params = params[:user].to_unsafe_h if params[:user].respond_to?(:to_unsafe_h)
-      user_params ||= params[:user]
-
-      # Filter out password fields if blank to avoid validation errors
-      filtered_params = user_params.reject { |k, v| (k == "password" || k == "password_confirmation") && v.blank? }
+      filtered_params = admin_user_params.to_h.reject { |k, v| (k == "password" || k == "password_confirmation") && v.blank? }
 
       user.update(filtered_params)
       user.save!
@@ -54,6 +57,8 @@ class AdminController < ApplicationController
 
   def delete_user
     user = User.find_by(id: params[:admin_id])
+    target_id = params[:admin_id].to_i
+    user = User.find_by(id: target_id)
     if user && !(current_user.id == user.id)
       # Call destroy here so that all association records w/ id are destroyed as well
       # Example user.retirement records would be destroyed
@@ -72,7 +77,7 @@ class AdminController < ApplicationController
   end
   helper_method :custom_fields
 
-  def admin_param
-    params[:admin_id] != "1"
+  def admin_user_params
+    params.require(:user).permit(:email, :first_name, :last_name, :admin, :password, :password_confirmation)
   end
 end

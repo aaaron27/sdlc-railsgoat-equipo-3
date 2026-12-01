@@ -68,7 +68,7 @@ def test_rate_limiting_login(app_url, sesion):
     codigos = []
 
     for _ in range(25):
-        data = {"email": "john@metacorp.com", "password": "clave_incorrecta"}
+        data = {"email": "ken@metacorp.com", "password": "clave_incorrecta"}
         if token:
             data["authenticity_token"] = token
         resp = sesion.post(

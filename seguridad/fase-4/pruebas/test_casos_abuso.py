@@ -40,6 +40,7 @@ def _iniciar_sesion(sesion, app_url, email, password):
     )
     assert resp.status_code in (302, 303), f"Fallo al iniciar sesión con {email}: {resp.status_code}"
 
+@pytest.mark.corregida
 @pytest.mark.caso_abuso(4)
 def test_idor_work_info_otro_usuario(app_url, sesion):
     """Dado un usuario autenticado (john, id=3), Cuando solicita GET /users/4/work_info
@@ -67,7 +68,7 @@ def test_rate_limiting_login(app_url, sesion):
     codigos = []
 
     for _ in range(25):
-        data = {"email": "john@metacorp.com", "password": "clave_incorrecta"}
+        data = {"email": "ken@metacorp.com", "password": "clave_incorrecta"}
         if token:
             data["authenticity_token"] = token
         resp = sesion.post(

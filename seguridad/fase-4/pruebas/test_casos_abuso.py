@@ -98,6 +98,7 @@ def test_escalada_admin_get_all_users(app_url, sesion):
     assert resp.status_code in (302, 401, 403, 404)
     assert "admin@metacorp.com" not in resp.text
 
+@pytest.mark.corregida
 @pytest.mark.caso_abuso(7)
 def test_idor_modificacion_otro_usuario(app_url, sesion):
     """Dado un usuario autenticado (john, id=3), Cuando envía PATCH /users/4.json
